@@ -1,0 +1,19 @@
+.Calculator-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.Calculator {
+    height: 400px;
+    width: 250px;
+}
+
+.Cal-buttons {
+    text-align: center;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.Cal-buttons:hover {
+    background-color: yellow;
+}
