@@ -1,52 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css" >
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-   <link rel="icon" type="image/png" href="favicon.png">
-   
     <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <div class="Calculator-container">
-        <div class="Calculator">
-            <input type="text" disabled id="number-input" />
-            <input placeholder="ANS" type="text" disabled id="result" />
-            <div class="buttons">
-                <div class="row">
-                    <div onclick="handleClickButton(this)" class="col Cal-buttons">+</div>
-                    <div onclick="handleClickButton(this)" class="col Cal-buttons">-</div>
-                    <div onclick="handleClickButton(this)" class="col Cal-buttons">*</div>
-                    <div onclick="handleClickButton(this)" class="col Cal-buttons">/</div>
-                </div>
-                <div class="row">
-                    <div onclick="handleClickButton(this)" class="col col-3 Cal-buttons">7</div>
-                    <div onclick="handleClickButton(this)" class="col col-3 Cal-buttons">8</div>
-                    <div onclick="handleClickButton(this)" class="col col-3 Cal-buttons">9</div>
-                </div>
-                <div class="row">
-                    <div onclick="handleClickButton(this)" class="col col-3 Cal-buttons">4</div>
-                    <div onclick="handleClickButton(this)" class="col col-3 Cal-buttons">5</div>
-                    <div onclick="handleClickButton(this)" class="col col-3 Cal-buttons">6</div>
-                </div>
-                <div class="row">
-                    <div onclick="handleClickButton(this)" class="col col-3 Cal-buttons">1</div>
-                    <div onclick="handleClickButton(this)" class="col col-3 Cal-buttons">2</div>
-                    <div onclick="handleClickButton(this)" class="col col-3 Cal-buttons">3</div>
-                </div>
-                <div class="row">
-                    <div class="col col-4 Cal-buttons">0</div>
-                    <div onclick="reset()" class="col col-8 Cal-buttons">Clear</div>
-                </div>
+
+    <div class="calculator-container">
+
+        <div class="calculator">
+
+            <div class="calculator-header">
+                <h2>Calculator</h2>
             </div>
+
+            <div class="display">
+
+                <div id="history-display"></div>
+
+                <input
+                    type="text"
+                    id="number-input"
+                    placeholder="0"
+                    readonly
+                >
+
+                <div class="result-box">
+                    <span>RESULT</span>
+
+                    <input
+                        type="text"
+                        id="result"
+                        placeholder="0"
+                        readonly
+                    >
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button class="btn special" data-action="clear">AC</button>
+                <button class="btn special" data-action="backspace">⌫</button>
+                <button class="btn special" data-action="sign">+/-</button>
+                <button class="btn operator" data-value="/">÷</button>
+
+                <button class="btn number" data-value="7">7</button>
+                <button class="btn number" data-value="8">8</button>
+                <button class="btn number" data-value="9">9</button>
+                <button class="btn operator" data-value="*">×</button>
+
+                <button class="btn number" data-value="4">4</button>
+                <button class="btn number" data-value="5">5</button>
+                <button class="btn number" data-value="6">6</button>
+                <button class="btn operator" data-value="-">−</button>
+
+                <button class="btn number" data-value="1">1</button>
+                <button class="btn number" data-value="2">2</button>
+                <button class="btn number" data-value="3">3</button>
+                <button class="btn operator" data-value="+">+</button>
+
+                <button class="btn special" data-action="percent">%</button>
+                <button class="btn number" data-value="0">0</button>
+                <button class="btn number" data-value=".">.</button>
+                <button class="btn equal" data-action="calculate">=</button>
+
+            </div>
+
+            <div class="calculator-footer">
+                <button id="history-btn">History ↗</button>
+            </div>
+
+            <div class="history-panel" id="history-panel">
+
+                <div class="history-heading">
+                    <h3>Calculation History</h3>
+                    <button id="close-history">✕</button>
+                </div>
+
+                <div id="history-list">
+                    <p class="empty-history">No calculations yet.</p>
+                </div>
+
+                <button id="clear-history">Clear History</button>
+
+            </div>
+
         </div>
+
     </div>
+
     <script src="script.js"></script>
-   <script 
-   src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"
-   ></script>
+
 </body>
 </html>
